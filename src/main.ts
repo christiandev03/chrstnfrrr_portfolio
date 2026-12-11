@@ -1,103 +1,127 @@
 import "./styles.css";
 import { content } from "./content";
+import { initHeroIllustration } from "./hero-illustration";
 
 function el<T extends Element = HTMLElement>(id: string, selector = `#${id}`): T {
   const element = document.querySelector<T>(selector);
   if (!element) throw new Error(`Required element not found: ${selector}`);
-  return element as T;
+  return element;
 }
 
 const escapeHTML = (value: string): string => value.replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
 })[character] ?? character);
 
-    el<HTMLElement>("siteName").textContent = content.name;
-    el<HTMLElement>("footerName").textContent = `© ${new Date().getFullYear()} ${content.name}`;
-    el<HTMLElement>("identityRole", ".identity span").textContent = `Developer / ERP`;
-    const nameParts = content.name.trim().split(/\s+/);
-    el<HTMLElement>("heroName").innerHTML =
-      `${escapeHTML(nameParts.shift() ?? "")}<span>${escapeHTML(nameParts.join(" "))}</span>`;
-    el<HTMLElement>("valueStatement").textContent = content.valueStatement;
+el<HTMLElement>("siteName").textContent = content.name;
+initHeroIllustration(el<HTMLElement>("heroIllustration"));
+el<HTMLElement>("footerName").textContent = `© ${new Date().getFullYear()} ${content.name}`;
+el<HTMLElement>("valueStatement").textContent = content.shortValueStatement ?? content.valueStatement;
+el<HTMLElement>("heroRole").textContent = content.role;
+const currentCompany = content.experience.find((item) => !item.company.includes("["))?.company;
+el<HTMLElement>("heroCompany").textContent = currentCompany ?? "[Company name]";
 
-    el<HTMLElement>("proofPoints").innerHTML = content.proofPoints.map((point) => `
-      <div class="proof">
-        <span class="proof-number">${escapeHTML(point.number)}</span>
-        <span class="proof-label">${escapeHTML(point.label)}</span>
-      </div>
-    `).join("");
+const nameParts = content.name.trim().split(/\s+/);
+const firstName = nameParts.shift() ?? "";
+el<HTMLElement>("heroName").innerHTML = `${escapeHTML(firstName)}<span>${escapeHTML(nameParts.join(" "))}</span>`;
 
-    el<HTMLElement>("projects").innerHTML = content.projects.map((project, index) => `
-      <article class="project">
-        <div class="project-index">${String(index + 1).padStart(2, "0")}</div>
-        <div>
-          <h3 class="project-name">${escapeHTML(project.name)}</h3>
-          <div class="project-copy">
-            <p><strong>Problem</strong>${escapeHTML(project.problem)}</p>
-            <p><strong>What I built</strong>${escapeHTML(project.role)}</p>
-          </div>
-        </div>
-        <div class="project-meta">
-          <strong>Stack</strong>
-          <p class="stack">${escapeHTML(project.stack)}</p>
-          <strong>Result</strong>
-          <p class="result">${escapeHTML(project.result)}</p>
-        </div>
-      </article>
-    `).join("");
+el<HTMLElement>("projects").innerHTML = content.projects.map((project) => `
+  <details class="ledger-entry">
+    <summary class="ledger-summary">
+      <span class="entry-module">${escapeHTML(project.name)}</span>
+      <span class="entry-scope">${escapeHTML(project.role)}</span>
+      <span class="entry-stack">${escapeHTML(project.stack)}</span>
+      <span class="entry-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="entry-body">
+      <div class="entry-detail"><h3>Problem</h3><p>${escapeHTML(project.problem)}</p></div>
+      <div class="entry-detail"><h3>What I built</h3><p>${escapeHTML(project.role)}</p></div>
+      <div class="entry-detail entry-result"><h3>Result</h3><p>${escapeHTML(project.result)}</p></div>
+    </div>
+  </details>
+`).join("");
 
-    el<HTMLElement>("timeline").innerHTML = content.experience.map((role) => `
-      <article class="role">
-        <div class="role-date">${escapeHTML(role.date)}</div>
-        <div class="role-title">${escapeHTML(role.title)}<br><span>${escapeHTML(role.company)}</span></div>
-        <p>${escapeHTML(role.achievement)}</p>
-      </article>
-    `).join("");
+el<HTMLElement>("timeline").innerHTML = content.experience.map((role) => `
+  <article class="timeline-entry">
+    <time class="timeline-date">${escapeHTML(role.date)}</time>
+    <div class="timeline-copy">
+      <h3>${escapeHTML(role.title)}</h3>
+      <p class="timeline-company">${escapeHTML(role.company)}</p>
+      <p>${escapeHTML(role.achievement)}</p>
+    </div>
+  </article>
+`).join("");
 
-    el<HTMLElement>("skillsGrid").innerHTML = content.skills.map((group) => `
-      <article class="skill-group">
-        <h3>${escapeHTML(group.title)}</h3>
-        <ul>${group.items.map((item) => `<li><span>${escapeHTML(item)}</span></li>`).join("")}</ul>
-      </article>
-    `).join("");
+el<HTMLElement>("skillsGrid").innerHTML = content.skills.map((group) => `
+  <article class="skill-group">
+    <h3>${escapeHTML(group.title)}</h3>
+    <ul>${group.items.map((item) => `<li><span>${escapeHTML(item.name)}</span>${item.context ? `<span class="skill-context">${escapeHTML(item.context)}</span>` : ""}</li>`).join("")}</ul>
+  </article>
+`).join("");
 
-    el<HTMLElement>("educationList").innerHTML = content.education.map((item) => `
-      <article class="role">
-        <div class="role-date">${escapeHTML(item.date)}</div>
-        <div class="role-title">${escapeHTML(item.title)}<br><span>${escapeHTML(item.company)}</span></div>
-        <p>${escapeHTML(item.achievement)}</p>
-      </article>
-    `).join("");
+el<HTMLElement>("educationList").innerHTML = content.education.map((item) => `
+  <article class="timeline-entry education-entry">
+    <time class="timeline-date">${escapeHTML(item.date)}</time>
+    <div class="timeline-copy">
+      <h3>${escapeHTML(item.title)}</h3>
+      <p class="timeline-company">${escapeHTML(item.company)}</p>
+      <p>${escapeHTML(item.achievement)}</p>
+    </div>
+  </article>
+`).join("");
 
-    const { email, linkedin, github, cv } = content.links;
-    const emailLink = el<HTMLAnchorElement>("emailLink");
-    emailLink.href = `mailto:${email}`;
-    emailLink.textContent = email.includes("[") ? "Email Christian" : email;
-    const linkedinLink = el<HTMLAnchorElement>("linkedinLink");
-    const githubLink = el<HTMLAnchorElement>("githubLink");
-    const cvHero = el<HTMLAnchorElement>("cvHero");
-    const cvLink = el<HTMLAnchorElement>("cvLink");
-    linkedinLink.href = linkedin;
-    githubLink.href = github;
-    cvHero.href = cv;
-    cvLink.href = cv;
-    emailLink.hidden = email.includes("[");
-    linkedinLink.hidden = linkedin.includes("[");
-    githubLink.hidden = github.includes("[");
-    cvHero.hidden = cv.includes("[");
-    cvLink.hidden = cv.includes("[");
+const { email, linkedin, github, cv } = content.links;
+const emailLink = el<HTMLAnchorElement>("emailLink");
+const linkedinLink = el<HTMLAnchorElement>("linkedinLink");
+const githubLink = el<HTMLAnchorElement>("githubLink");
+const cvHero = el<HTMLAnchorElement>("cvHero");
+const cvLink = el<HTMLAnchorElement>("cvLink");
+const cvHeroPlaceholder = el<HTMLSpanElement>("cvHeroPlaceholder");
 
-    const revealObserver = "IntersectionObserver" in window
-      ? new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 })
-      : null;
+emailLink.href = `mailto:${email}`;
+emailLink.hidden = email.includes("[");
+emailLink.querySelector("strong")!.textContent = email.includes("[") ? "Email Christian" : email;
+const emailPlaceholder = el<HTMLSpanElement>("emailPlaceholder");
+emailPlaceholder.querySelector("strong")!.textContent = email;
+emailPlaceholder.hidden = !email.includes("[");
+linkedinLink.href = linkedin;
+linkedinLink.hidden = linkedin.includes("[");
+const linkedinPlaceholder = el<HTMLSpanElement>("linkedinPlaceholder");
+linkedinPlaceholder.querySelector("strong")!.textContent = linkedin;
+linkedinPlaceholder.hidden = !linkedin.includes("[");
+githubLink.href = github;
+githubLink.hidden = github.includes("[");
+const githubPlaceholder = el<HTMLSpanElement>("githubPlaceholder");
+githubPlaceholder.querySelector("strong")!.textContent = github;
+githubPlaceholder.hidden = !github.includes("[");
+cvHero.href = cv;
+cvHero.hidden = cv.includes("[");
+cvHeroPlaceholder.textContent = cv;
+cvHeroPlaceholder.hidden = !cv.includes("[");
+cvLink.href = cv;
+cvLink.hidden = cv.includes("[");
+const cvPlaceholder = el<HTMLSpanElement>("cvPlaceholder");
+cvPlaceholder.querySelector("strong")!.textContent = cv;
+cvPlaceholder.hidden = !cv.includes("[");
 
-    document.querySelectorAll<HTMLElement>(".reveal").forEach((element) => {
-      if (revealObserver) revealObserver.observe(element);
-      else element.classList.add("visible");
-    });
+const clock = el<HTMLTimeElement>("localClock");
+const updateClock = (): void => {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = `PGT · ${new Intl.DateTimeFormat("en-PG", {
+    timeZone: "Pacific/Port_Moresby",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now)}`;
+};
+updateClock();
+window.setInterval(updateClock, 30_000);
+
+const stamp = el<HTMLButtonElement>("postedStamp");
+const replayStamp = (): void => {
+  stamp.classList.remove("is-stamping");
+  void stamp.offsetWidth;
+  stamp.classList.add("is-stamping");
+};
+stamp.addEventListener("click", replayStamp);
+replayStamp();

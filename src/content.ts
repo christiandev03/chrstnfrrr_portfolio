@@ -1,9 +1,10 @@
 import type { Portfolio } from "./types";
 
 export const content: Portfolio = {
-      name: "Christian B. Ferrer",
-      role: "Software Developer",
+      name: "Christian Ferrer",
+      role: "Software Engineer",
       valueStatement: "I build ERP modules for payroll, CRM, billing, finance, and operations reports—and turn client requirements into working software.",
+      shortValueStatement: "I built an ERP system that brings PAYROLL, CRM, FINANCE, BILLING, and OPERATIONS together.",
       proofPoints: [
         { number: "[X]", label: "[ERP modules delivered]" },
         { number: "[X]", label: "[client accounts supported]" },
@@ -12,76 +13,120 @@ export const content: Portfolio = {
 
       projects: [
         {
-          name: "[Project 1 name]",
+          name: "HRMS",
           problem: "[The operational problem this project solved]",
-          role: "[What you personally built or owned]",
-          stack: "[Framework / language / database / tools]",
-          result: "[Measured result, e.g. 30% faster processing]"
-        },
-        {
-          name: "[Project 2 name]",
-          problem: "[The operational problem this project solved]",
-          role: "[What you personally built or owned]",
-          stack: "[Framework / language / database / tools]",
+          role: "Employee records, attendance, leave and staff workflows.",
+          stack: "ERP workflows · employee data · approvals",
           result: "[Measured result, e.g. 12-hour reports in 20 minutes]"
         },
         {
-          name: "[Project 3 name]",
+          name: "Payroll",
           problem: "[The operational problem this project solved]",
-          role: "[What you personally built or owned]",
-          stack: "[Framework / language / database / tools]",
+          role: "Salary processing, deductions, payslips and approvals.",
+          stack: "Payroll rules · salary data · approval flow",
           result: "[Measured result, e.g. 99.9% payroll run completion]"
         },
         {
-          name: "[Project 4 name]",
+          name: "AIMS",
           problem: "[The operational problem this project solved]",
-          role: "[What you personally built or owned]",
-          stack: "[Framework / language / database / tools]",
+          role: "Asset and inventory records, stock tracking and reporting.",
+          stack: "Asset records · inventory workflows · reports",
           result: "[Measured result, e.g. 40% fewer manual entries]"
+        },
+        {
+          name: "MOMS",
+          problem: "[The operational problem this project solved]",
+          role: "Maintenance requests, work tracking and operations workflows.",
+          stack: "Maintenance workflows · work orders · status tracking",
+          result: "[Measured result]"
+        },
+        {
+          name: "CRM",
+          problem: "[The operational problem this project solved]",
+          role: "Customer records, sales activity and billing workflows.",
+          stack: "Customer data · sales workflows · billing",
+          result: "[Measured result]"
+        },
+        {
+          name: "Finance",
+          problem: "[The operational problem this project solved]",
+          role: "Ledger entries, budgets, financial records and reports.",
+          stack: "Ledger workflows · budget records · finance reports",
+          result: "[Measured result]"
+        },
+        {
+          name: "Weekly Reports",
+          problem: "[The operational problem this project solved]",
+          role: "Weekly staff summaries and operational reporting.",
+          stack: "Staff data · report generation · exports",
+          result: "[Measured result]"
+        },
+        {
+          name: "Reports",
+          problem: "[The operational problem this project solved]",
+          role: "Company-wide operational and finance reporting.",
+          stack: "ERP data · reporting workflows · summaries",
+          result: "[Measured result]"
         }
       ],
 
       experience: [
         {
-          date: "[Start year]—Present",
-          title: "Software Developer",
+          date: "2025—Present",
+          title: "Software Engineer",
           company: "NextGen Technology Limited",
-          achievement: "[One-line achievement: what changed because of your work]"
-        },
-        {
-          date: "[Previous dates]",
-          title: "[Previous role]",
-          company: "[Company name]",
-          achievement: "[One-line achievement]"
+          achievement: "Programmer for the ERP system; currently working on the new RTA Website Platform."
         }
       ],
 
       skills: [
         {
           title: "Build",
-          items: ["[Primary language]", "[Framework]", "[Database]", "[API / integration]"]
+          items: [
+            { name: "PHP / Laravel", context: "ERP, RTA" },
+            { name: "React + TanStack Query", context: "ERP" },
+            { name: "TypeScript", context: "RTA" },
+            { name: "MySQL", context: "ERP, per-tenant databases" },
+            { name: "PostgreSQL", context: "RTA" }
+          ]
+        },
+        {
+          title: "Ship",
+          items: [
+            { name: "Docker", context: "RTA" },
+            { name: "Cloudflare", context: "RTA" },
+            { name: "AWS", context: "RTA" },
+            { name: "cPanel + Git deploys", context: "ERP, live" }
+          ]
         },
         {
           title: "Design",
-          items: ["[Requirements analysis]", "[Data modelling]", "[UI / form design]", "[Workflow design]"]
+          items: [
+            { name: "Figma", context: "wireframes and prototypes" },
+            { name: "WordPress", context: "websites" }
+          ]
         },
         {
           title: "Deliver",
-          items: ["[Git / review]", "[Testing]", "[Client calls]", "[Proposals]"]
+          items: [
+            { name: "Requirements and client calls" },
+            { name: "Proposals" },
+            { name: "Code review and testing" }
+          ]
         }
       ],
 
       education: [
         {
-          date: "[Year]",
-          title: "[Degree]",
-          company: "[School]",
-          achievement: "[Relevant detail or distinction]"
+          date: "2025",
+          title: "Bachelor of Science in Information Technology",
+          company: "Perpetual Help College of Pangasinan, Philippines",
+          achievement: "Graduated in 2025."
         }
       ],
 
       links: {
-        email: "[email]",
+        email: "christianbauzonferrer03@gmail.com",
         linkedin: "[LinkedIn URL]",
         github: "[GitHub URL]",
         cv: "[CV file path, e.g. Christian-Ferrer-CV.pdf]"

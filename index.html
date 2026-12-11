@@ -3,100 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe4">
-  <meta name="description" content="Christian B. Ferrer — software developer building ERP modules and operational reports in Port Moresby, Papua New Guinea.">
-  <title>Christian B. Ferrer — Software Developer</title>
-
+  <meta name="theme-color" content="#E3EADC">
+  <meta name="description" content="Christian Ferrer is a Software Engineer building ERP modules for payroll, CRM, billing, finance and operations in Port Moresby, Papua New Guinea.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,650..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+  <title>Christian Ferrer — Software Engineer</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
   <div class="shell">
     <header class="masthead">
-      <a class="identity" href="#top" aria-label="Christian B. Ferrer — home">
-        <strong id="siteName"></strong>
-        <span>Developer / ERP</span>
+      <a class="identity" href="#top" aria-label="Christian Ferrer — home">
+        <span class="identity-mark" id="headerLogoSlot" aria-hidden="true"></span>
+        <span class="identity-copy"><strong id="siteName"></strong><small>Software Engineer</small></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#work" data-mobile-primary>Work</a>
+        <a href="#work">Work</a>
         <a href="#career">Career</a>
-        <a href="#contact" data-mobile-primary>Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main id="main">
-      <section class="hero" id="top">
-        <div>
+      <section class="hero" id="top" aria-labelledby="heroName">
+        <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Software Engineer · Port Moresby, PNG</p>
           <h1 id="heroName"></h1>
           <p class="value" id="valueStatement"></p>
+          <div class="hero-meta">
+            <div class="hero-facts" aria-label="Professional details">
+              <span id="heroRole"></span>
+              <span id="heroCompany"></span>
+              <span>Port Moresby, Papua New Guinea</span>
+              <time id="localClock" aria-label="Current time in Port Moresby"></time>
+            </div>
+            <button class="posted-stamp" id="postedStamp" type="button" aria-label="Posted in Port Moresby. Replay stamp animation">
+              <span class="stamp-ring" aria-hidden="true"></span>
+              <span class="stamp-copy"><span>Posted</span><span>· Port Moresby</span></span>
+            </button>
+          </div>
           <div class="hero-actions">
-            <a class="button" href="#work">Selected work</a>
-            <a class="button secondary" id="cvHero" href="#" download>Download CV</a>
+            <a class="button" href="#work">Review selected work <span aria-hidden="true">↘</span></a>
+            <a class="text-link" id="cvHero" href="#" download hidden>Download CV <span aria-hidden="true">↓</span></a>
+            <span class="text-link placeholder-copy" id="cvHeroPlaceholder" hidden></span>
           </div>
         </div>
-        <aside class="record" aria-label="Work record">
-          <div class="record-header">
-            <span>Work record</span>
-            <span class="status">Active</span>
-          </div>
-          <div id="proofPoints"></div>
-        </aside>
-      </section>
-
-      <section id="work" class="reveal">
-        <div class="section-head">
-          <h2>Selected work</h2>
-          <p>Problem → implementation → measured outcome</p>
+        <div class="hero-illustration" id="heroIllustration"></div>
         </div>
-        <div class="projects" id="projects"></div>
       </section>
 
-      <section id="career" class="reveal">
+      <section id="work" class="content-section" aria-labelledby="workTitle">
         <div class="section-head">
-          <h2>Career record</h2>
-          <p>Roles and responsibilities</p>
+          <div><p class="section-kicker">Selected work</p><h2 id="workTitle">Modules that move<br>the work forward.</h2></div>
+          <p class="section-note">Payroll, customer records, billing, finance and reporting—built around the people who use them.</p>
+        </div>
+        <div class="ledger-wrap">
+          <div class="ledger-labels" aria-hidden="true"><span>Module</span><span>Scope</span><span>Tools</span><span></span></div>
+          <div class="projects" id="projects"></div>
+        </div>
+        <p class="ledger-note">Select an entry to open its supporting detail.</p>
+      </section>
+
+      <section id="career" class="content-section" aria-labelledby="careerTitle">
+        <div class="section-head">
+          <div><p class="section-kicker">Career record</p><h2 id="careerTitle">Work in progress.<br>Progress at work.</h2></div>
+          <p class="section-note">Current role and responsibilities.</p>
         </div>
         <div class="timeline" id="timeline"></div>
       </section>
 
-      <section id="skills" class="reveal">
+      <section id="skills" class="content-section" aria-labelledby="skillsTitle">
         <div class="section-head">
-          <h2>Working toolkit</h2>
-          <p>Grouped by where each skill serves the work</p>
+          <div><p class="section-kicker">Working toolkit</p><h2 id="skillsTitle">A practical toolkit.</h2></div>
+          <p class="section-note">Grouped by where each skill serves the work.</p>
         </div>
         <div class="skills-grid" id="skillsGrid"></div>
       </section>
 
-      <section id="education" class="reveal">
+      <section id="education" class="content-section" aria-labelledby="educationTitle">
         <div class="section-head">
-          <h2>Education</h2>
-          <p>Formal training</p>
+          <div><p class="section-kicker">Education</p><h2 id="educationTitle">The foundation.</h2></div>
         </div>
-        <div class="timeline" id="educationList"></div>
+        <div class="education-list" id="educationList"></div>
       </section>
 
-      <section class="contact reveal" id="contact">
-        <div class="contact-box">
-          <div class="contact-main">
-            <h2>Let’s discuss the work.</h2>
-            <a id="emailLink" href="mailto:">Email Christian</a>
+      <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+        <div class="voucher">
+          <div class="voucher-heading">
+            <div><p class="section-kicker">Correspondence voucher</p><h2 id="contactTitle">Let’s discuss<br>the work.</h2></div>
           </div>
-          <div class="contact-links" aria-label="External links">
-            <a id="linkedinLink" href="#" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a id="githubLink" href="#" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a id="cvLink" href="#" download>CV ↓</a>
-            <a href="#top">Back to top ↑</a>
+          <div class="voucher-lines" aria-label="Contact details">
+            <div class="contact-item">
+              <a class="signature-line" id="emailLink" href="mailto:" hidden><span>Email</span><strong>Email Christian</strong><span class="line-arrow" aria-hidden="true">↗</span></a>
+              <span class="signature-line contact-placeholder" id="emailPlaceholder" hidden><span>Email</span><strong></strong></span>
+            </div>
+            <div class="contact-item">
+              <a class="signature-line" id="linkedinLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span>LinkedIn</span><strong>LinkedIn ↗</strong><span class="line-arrow" aria-hidden="true">↗</span></a>
+              <span class="signature-line contact-placeholder" id="linkedinPlaceholder" hidden><span>LinkedIn</span><strong></strong></span>
+            </div>
+            <div class="contact-item">
+              <a class="signature-line" id="githubLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span>GitHub</span><strong>GitHub ↗</strong><span class="line-arrow" aria-hidden="true">↗</span></a>
+              <span class="signature-line contact-placeholder" id="githubPlaceholder" hidden><span>GitHub</span><strong></strong></span>
+            </div>
+            <div class="contact-item">
+              <a class="signature-line" id="cvLink" href="#" download hidden><span>Document</span><strong>Download CV ↓</strong><span class="line-arrow" aria-hidden="true">↓</span></a>
+              <span class="signature-line contact-placeholder" id="cvPlaceholder" hidden><span>Document</span><strong></strong></span>
+            </div>
           </div>
+          <div class="voucher-footer"><span>Issued by Christian Ferrer</span><a href="#top">Return to top ↑</a></div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <span id="footerName"></span>
-      <span>Port Moresby, Papua New Guinea</span>
-    </footer>
+    <footer><span id="footerName"></span><span>Port Moresby, Papua New Guinea</span></footer>
   </div>
-
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

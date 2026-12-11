@@ -1,4 +1,13 @@
-# Christian B. Ferrer Portfolio
+# Christian Ferrer Portfolio
+
+## Deploy on Render
+
+This is configured as a Render Static Site in `render.yaml`.
+
+1. Push this project to a Git repository connected to your Render account.
+2. In Render, create a new Blueprint and select that repository. Render will use the build command `npm ci && npm run build` and publish `dist`.
+
+Render provides HTTPS for the deployed site. Apache `.htaccess` settings apply only to the cPanel deployment below.
 
 ## Deploy from the cPanel Terminal
 
