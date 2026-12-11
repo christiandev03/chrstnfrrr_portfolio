@@ -1,0 +1,8 @@
+{
+  "name": "christian-ferrer-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite --configLoader runner", "build": "tsc -b && vite build --configLoader runner", "preview": "vite preview" },
+  "devDependencies": { "typescript": "~5.7.2", "vite": "^6.0.5" }
+}
